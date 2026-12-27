@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="AdHocError/AdHocError.csproj" />
+  <Project Path="AdHocError/Result.AdHocError.csproj" />
+  <Project Path="CustomResult/Result.Generator.csproj" />
   <Project Path="Examples/Examples.csproj" />
   <Project Path="Result/Result.csproj" />
 </Solution>

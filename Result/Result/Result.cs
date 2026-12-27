@@ -1,21 +1,31 @@
-﻿using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-// ReSharper disable UnusedUnionCase.Global
-// ReSharper disable UnusedMember.Global
+﻿// ReSharper disable UnusedMember.Global
 // ReSharper disable UnusedType.Global
+// ReSharper disable UnusedUnionCase.Global
 
-namespace Result;
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+
+namespace Willmsy.Result;
 
 
 
-public readonly union Result<TSuccess>(TSuccess, Error);
+/// <summary>
+/// A result representing a value of type <typeparamref name="TValue"/> or an error of type <see cref="Error"/>.
+/// </summary>
+public readonly union Result<TValue>(TValue, Error);
 
 
 
+/// <summary>
+/// A result representing a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError"/>.
+/// </summary>
 public readonly union Result<TValue, TError>(TValue, TError);
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/> or <typeparamref name="TError2"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2>
 	(TValue, TError1, TError2) {
@@ -41,7 +51,7 @@ public readonly union Result
 		error = this switch {
 			TValue => throw new UnreachableException(),
 			TError1 error1 => new(error1),
-			TError2 error2 => new(error2),
+			TError2 error2 => new(error2)
 		};
 
 		return true;
@@ -51,6 +61,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, or <typeparamref name="TError3"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3>
 	(TValue, TError1, TError2, TError3) {
@@ -87,6 +100,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, or <typeparamref name="TError4"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4>
 	(TValue, TError1, TError2, TError3, TError4) {
@@ -124,6 +140,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, or <typeparamref name="TError5"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5>
 	(TValue, TError1, TError2, TError3, TError4, TError5) {
@@ -162,6 +181,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, or <typeparamref name="TError6"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6) {
@@ -201,6 +223,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, or <typeparamref name="TError7"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7) {
@@ -241,6 +266,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, or <typeparamref name="TError8"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8) {
@@ -282,6 +310,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, or <typeparamref name="TError9"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9) {
@@ -324,6 +355,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, or <typeparamref name="TError10"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10) {
@@ -367,6 +401,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, or <typeparamref name="TError11"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11) {
@@ -411,6 +448,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, or <typeparamref name="TError12"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12) {
@@ -456,6 +496,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, <typeparamref name="TError12"/>, or <typeparamref name="TError13"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13) {
@@ -502,6 +545,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, <typeparamref name="TError12"/>, <typeparamref name="TError13"/>, or <typeparamref name="TError14"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14) {
@@ -549,6 +595,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, <typeparamref name="TError12"/>, <typeparamref name="TError13"/>, <typeparamref name="TError14"/>, or <typeparamref name="TError15"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15) {
@@ -597,6 +646,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A type representing a success and a value of type <typeparamref name="TValue"/> or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, <typeparamref name="TError12"/>, <typeparamref name="TError13"/>, <typeparamref name="TError14"/>, <typeparamref name="TError15"/>, or <typeparamref name="TError16"/>.
+/// </summary>
 public readonly union Result
 	<TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15, TError16>
 	(TValue, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15, TError16) {
@@ -636,7 +688,7 @@ public readonly union Result
 			TError13 error13 => new(error13),
 			TError14 error14 => new(error14),
 			TError15 error15 => new(error15),
-			TError16 error16 => new(error16),
+			TError16 error16 => new(error16)
 		};
 
 		return true;

@@ -1,21 +1,31 @@
-﻿using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-// ReSharper disable UnusedUnionCase.Global
-// ReSharper disable UnusedMember.Global
+﻿// ReSharper disable UnusedMember.Global
 // ReSharper disable UnusedType.Global
+// ReSharper disable UnusedUnionCase.Global
 
-namespace Result.SuccessOr;
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+
+namespace Willmsy.Result.SuccessOr;
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <see cref="Error"/>.
+/// </summary>
 public readonly union Result(Success, Error);
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError"/>.
+/// </summary>
 public readonly union Result<TError>(Success, TError);
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/> or <typeparamref name="TError2"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2>
 	(Success, TError1, TError2) {
@@ -51,6 +61,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, or <typeparamref name="TError3"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3>
 	(Success, TError1, TError2, TError3) {
@@ -87,6 +100,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, or <typeparamref name="TError4"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4>
 	(Success, TError1, TError2, TError3, TError4) {
@@ -124,6 +140,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, or <typeparamref name="TError5"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5>
 	(Success, TError1, TError2, TError3, TError4, TError5) {
@@ -162,6 +181,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, or <typeparamref name="TError6"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6) {
@@ -200,6 +222,10 @@ public readonly union Result
 }
 
 
+
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, or <typeparamref name="TError7"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7) {
@@ -240,6 +266,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, or <typeparamref name="TError8"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8) {
@@ -281,6 +310,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, or <typeparamref name="TError9"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9) {
@@ -323,6 +355,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, or <typeparamref name="TError10"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10) {
@@ -366,6 +401,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, or <typeparamref name="TError11"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11) {
@@ -410,6 +448,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, or <typeparamref name="TError12"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12) {
@@ -455,6 +496,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, <typeparamref name="TError12"/>, or <typeparamref name="TError13"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13) {
@@ -501,6 +545,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, <typeparamref name="TError12"/>, <typeparamref name="TError13"/>, or <typeparamref name="TError14"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14) {
@@ -548,6 +595,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, <typeparamref name="TError12"/>, <typeparamref name="TError13"/>, <typeparamref name="TError14"/>, or <typeparamref name="TError15"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15) {
@@ -596,6 +646,9 @@ public readonly union Result
 
 
 
+/// <summary>
+/// A result representing a success or an error of type <typeparamref name="TError1"/>, <typeparamref name="TError2"/>, <typeparamref name="TError3"/>, <typeparamref name="TError4"/>, <typeparamref name="TError5"/>, <typeparamref name="TError6"/>, <typeparamref name="TError7"/>, <typeparamref name="TError8"/>, <typeparamref name="TError9"/>, <typeparamref name="TError10"/>, <typeparamref name="TError11"/>, <typeparamref name="TError12"/>, <typeparamref name="TError13"/>, <typeparamref name="TError14"/>, <typeparamref name="TError15"/>, or <typeparamref name="TError16"/>.
+/// </summary>
 public readonly union Result
 	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15, TError16>
 	(Success, TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15, TError16) {

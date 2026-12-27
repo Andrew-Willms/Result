@@ -1,12 +1,15 @@
-﻿using System.Collections.Immutable;
+﻿// ReSharper disable AutoPropertyCanBeMadeGetOnly.Global
+// ReSharper disable MemberCanBePrivate.Global
+// ReSharper disable UnusedMember.Global
+
+using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
-using Result;
 
-namespace AdHocError;
-
+namespace Willmsy.Result.AdHocError;
 
 
-public record AdHocError : Error {
+
+public record AdHocError {
 
 	public string FilePath { get; }
 
@@ -14,7 +17,7 @@ public record AdHocError : Error {
 
 	public string MemberName { get; }
 
-	public Error InnerError { get; }
+	public object InnerError { get; }
 
 	public ImmutableArray<(string, object)> Context { get; }
 
@@ -23,7 +26,7 @@ public record AdHocError : Error {
 
 
 	public AdHocError(
-		Error innerError,
+		object innerError,
 		string? message = null,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
@@ -38,7 +41,7 @@ public record AdHocError : Error {
 	}
 
 	private AdHocError(
-		Error innerError,
+		object innerError,
 		ImmutableArray<(string, object)> context,
 		string? message = null,
 		[CallerFilePath] string filePath = "",
@@ -58,7 +61,7 @@ public record AdHocError : Error {
 	public AdHocError With(object context, [CallerArgumentExpression(nameof(context))] string contextExpression = "") {
 
 		// ReSharper disable ExplicitCallerInfoArgument
-		return new(InnerError, Context.Add((contextExpression, context)), Message, FilePath, LineNumber, MemberName);	
+		return new(InnerError, Context.Add((contextExpression, context)), Message, FilePath, LineNumber, MemberName);
 		// ReSharper restore ExplicitCallerInfoArgument
 	}
 
@@ -67,21 +70,6 @@ public record AdHocError : Error {
 		// ReSharper disable ExplicitCallerInfoArgument
 		return new(InnerError, Context.Add((contextDescription, context)), Message, FilePath, LineNumber, MemberName);
 		// ReSharper restore ExplicitCallerInfoArgument
-	}
-
-}
-
-
-public static class ErrorExtensions {
-
-	public static AdHocError WrapAdHoc(
-		this Error error,
-		string? message = null,
-		[CallerFilePath] string filePath = "",
-		[CallerLineNumber] int lineNumber = 0,
-		[CallerMemberName] string memberName = "") {
-
-		return new(error, message, filePath, lineNumber, memberName);
 	}
 
 }

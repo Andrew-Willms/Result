@@ -1,65 +1,33 @@
-﻿namespace Result;
+﻿// ReSharper disable UnusedMember.Global
+// ReSharper disable UnusedAutoPropertyAccessor.Global
+
+namespace Willmsy.Result;
 
 
 
-public record Error;
+/// <summary>
+/// A simple error with an optional message.
+/// Intended to be used in applications where strongly typed errors are not needed,
+/// minimal context needs to be stored with the error, and defining custom error types is undesirable.
+/// </summary>
+public readonly record struct Error {
 
-public readonly union Error
-	<TError1, TError2>
-	(TError1, TError2);
+	/// <summary>
+	/// Initializes a new instance of <see cref="Error"/> with a <see langword="null"/> <see cref="Message">Message</see>.
+	/// </summary>
+	public Error() { }
 
-public readonly union Error
-	<TError1, TError2, TError3>
-	(TError1, TError2, TError3);
+	/// <summary>
+	/// Initializes a new instance of <see cref="Error"/> with the specified message.
+	/// </summary>
+	/// <param name="message">A message describing the error.</param>
+	public Error(string message) {
+		Message = message;
+	}
 
-public readonly union Error
-	<TError1, TError2, TError3, TError4>
-	(TError1, TError2, TError3, TError4);
+	/// <summary>
+	/// An optional message describing the error.
+	/// </summary>
+	public string? Message { get; init; }
 
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5>
-	(TError1, TError2, TError3, TError4, TError5);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6>
-	(TError1, TError2, TError3, TError4, TError5, TError6);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15);
-
-public readonly union Error
-	<TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15, TError16>
-	(TError1, TError2, TError3, TError4, TError5, TError6, TError7, TError8, TError9, TError10, TError11, TError12, TError13, TError14, TError15, TError16);
+}
