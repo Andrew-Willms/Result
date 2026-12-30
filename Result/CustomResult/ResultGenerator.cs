@@ -23,12 +23,12 @@ public sealed class ResultGenerator : IIncrementalGenerator {
 		SourceText sourceText = SourceText.From(attributeSource, Encoding.UTF8);
 		context.RegisterPostInitializationOutput(ctx => ctx.AddSource("GenerateResultAttribute.g.cs", sourceText));
 
-		IncrementalValuesProvider<GeneratorValue> candidates = context.SyntaxProvider.ForAttributeWithMetadataName(
+		IncrementalValuesProvider<GeneratorValue> pipeline = context.SyntaxProvider.ForAttributeWithMetadataName(
 			fullyQualifiedMetadataName: "Willmsy.Result.Generator.GenerateResultAttribute",
 			predicate: NodeTypePredicate,
-			transform: GeneratorValue.FromContext);
+			transform: ContextTransform);
 
-		context.RegisterSourceOutput(candidates, GenerationAction);
+		context.RegisterSourceOutput(pipeline, GenerationAction);
 	}
 
 	private static string LoadEmbeddedSource(string fileName) {
@@ -58,9 +58,181 @@ public sealed class ResultGenerator : IIncrementalGenerator {
 
 	private static GeneratorValue ContextTransform(GeneratorAttributeSyntaxContext context, CancellationToken _) {
 
+		if (GetSourceInfo(context).IsError(out Diagnostic? sourceInfoError, out SourceInfo? sourceInfo)) {
+			return sourceInfoError;
+		}
+
+		if (GetGeneratorTypeName(sourceInfo).IsError(out Diagnostic? errorTypeNameError, out string? generatorType)) {
+			return errorTypeNameError;
+		}
+
+		if (GetAttributeArgs(sourceInfo, generatorType).IsError(out Diagnostic? generatorValuesError, out AttributeArgs? arguments)) {
+			return generatorValuesError;
+		}
+
+		return GetGeneratorValue(sourceInfo, arguments);
+	}
+
+	private static TransformResult<SourceInfo> GetSourceInfo(GeneratorAttributeSyntaxContext context) {
+
+		Location location = context.TargetNode.GetLocation();
+
+		if (context.TargetSymbol is not INamedTypeSymbol typeSymbol) {
+			return Diagnostics.SourceInfo.NotNamedTypeSymbol(location);
+		}
+
+		DeclarationNode typeDeclaration;
+		switch (context.TargetNode) {
+			case UnionDeclarationSyntax unionDeclarationSyntax:
+				typeDeclaration = unionDeclarationSyntax;
+				break;
+			case StructDeclarationSyntax structDeclarationSyntax:
+				typeDeclaration = structDeclarationSyntax;
+				break;
+			case ClassDeclarationSyntax classDeclarationSyntax:
+				typeDeclaration = classDeclarationSyntax;
+				break;
+			case RecordDeclarationSyntax recordDeclarationSyntax:
+				typeDeclaration = recordDeclarationSyntax;
+				break;
+			default:
+				return Diagnostics.SourceInfo.NotValidDeclaration(location);
+		}
+
+		if (!((TypeDeclarationSyntax)typeDeclaration).Modifiers.Any(SyntaxKind.PartialKeyword)) {
+			return Diagnostics.SourceInfo.MissingPartialRule(location, typeSymbol.Name);
+		}
+
+		if (context.Attributes.Length == 0) {
+			return Diagnostics.SourceInfo.NoAttributeData(location, typeSymbol.Name);
+		}
+
+		if (context.Attributes.Length > 1) {
+			return Diagnostics.SourceInfo.DuplicateAttributeData(location, typeSymbol.Name);
+		}
+
+		AttributeData attributeData = context.Attributes[0];
+
+		return new SourceInfo {
+			Location = location,
+			TypeSymbol = typeSymbol,
+			SyntaxNode = typeDeclaration,
+			AttributeData = attributeData
+		};
+	}
+
+	private static TransformResult<string> GetGeneratorTypeName(SourceInfo sourceInfo) {
+
+		AttributeData attributeData = sourceInfo.AttributeData;
+		Location location = sourceInfo.Location;
+
+		if (attributeData.ConstructorArguments.Length == 0) {
+			return Diagnostics.GeneratorType.NoGeneratorTypeArgument(location);
+		}
+
+		TypedConstant errorType = attributeData.ConstructorArguments[0];
+
+		if (errorType.IsNull) {
+			return Diagnostics.GeneratorType.GeneratorTypeIsNull(location);
+		}
+
+		if (errorType.Type is null) {
+			return Diagnostics.GeneratorType.GeneratorTypeIsInvalid(location);
+		}
+
+		return errorType.Type.Name;
+	}
+
+	private static TransformResult<AttributeArgs> GetAttributeArgs(SourceInfo sourceInfo, string generatorType) {
+
+		switch (generatorType) {
+
+			case "UseDefaultErrorUnion":
+				return new GenerateResultUsingDefaultErrorUnion();
+
+			case "UseProvidedErrorType": {
+
+				object? errorTypeRaw = sourceInfo.AttributeData.ConstructorArguments[1].Value;
+
+				if (errorTypeRaw is null) {
+					return Diagnostics.AttributeArguments.UseProvidedErrorType.ProvidedTypeMustNotBeNull(sourceInfo.Location);
+				}
+
+				if (errorTypeRaw is not Type type) {
+					return Diagnostics.AttributeArguments.UseProvidedErrorType.ProvidedTypeMustBeAType(sourceInfo.Location);
+				}
+
+				return new GenerateResultUsingProvidedErrorType(type);
+			}
+
+			case "GenerateErrorUnion": {
+
+				object? errorTypeName = sourceInfo.AttributeData.ConstructorArguments[1].Value;
+				if (errorTypeName is not null or string) {
+					return Diagnostics.AttributeArguments.GenerateErrorUnion.ErrorTypeNameMustBeAString(sourceInfo.Location);
+				}
+
+				object? makePartialRaw = sourceInfo.AttributeData.ConstructorArguments[2].Value;
+				if (makePartialRaw is not bool makePartial) {
+					return Diagnostics.AttributeArguments.GenerateErrorUnion.MakePartialMustBeABool(sourceInfo.Location);
+				}
+
+				return new GenerateResultAndNewErrorUnion((string?)errorTypeName, makePartial);
+			}
+
+			case "GenerateErrorUnionWithInterface": {
+
+				object? errorTypeRaw = sourceInfo.AttributeData.ConstructorArguments[1].Value;
+
+				if (errorTypeRaw is null) {
+					return Diagnostics.AttributeArguments.GenerateErrorUnionWithInterface.ProvidedTypeMustNotBeNull(sourceInfo.Location);
+				}
+
+				if (errorTypeRaw is not Type type) {
+					return Diagnostics.AttributeArguments.GenerateErrorUnionWithInterface.ProvidedTypeMustBeAType(sourceInfo.Location);
+				}
+
+				object? errorTypeName = sourceInfo.AttributeData.ConstructorArguments[1].Value;
+				if (errorTypeName is not null or string) {
+					return Diagnostics.AttributeArguments.GenerateErrorUnionWithInterface.ErrorTypeNameMustBeAString(sourceInfo.Location);
+				}
+
+				object? makePartialRaw = sourceInfo.AttributeData.ConstructorArguments[2].Value;
+				if (makePartialRaw is not bool makePartial) {
+					return Diagnostics.AttributeArguments.GenerateErrorUnionWithInterface.MakePartialMustBeABool(sourceInfo.Location);
+				}
+
+				return new GenerateResultAndNewErrorUnionWithInterface(type, (string?)errorTypeName, makePartial);
+			}
+
+			case "":
+				return Diagnostics.GeneratorType.GeneratorTypeIsUnNamed(sourceInfo.Location);
+
+			default:
+				return Diagnostics.GeneratorType.GeneratorTypeIsNotSupported(sourceInfo.Location, generatorType);
+		}
+	}
+
+	private static GeneratorValue GetGeneratorValue(SourceInfo sourceInfo, AttributeArgs args) {
+		
+
+
+
+
+
+
+
+
+
 	}
 
 	private static void GenerationAction(SourceProductionContext sourceProductionContext, GeneratorValue value) {
+
+		if (value is Diagnostic diagnostic) {
+			sourceProductionContext.ReportDiagnostic(diagnostic);
+			return;
+		}
+
 
 		INamedTypeSymbol typeSymbol = value.Symbol;
 
@@ -140,91 +312,5 @@ public sealed class ResultGenerator : IIncrementalGenerator {
 
 		sourceProductionContext.AddSource($"{typeSymbol.Name}.g.cs", SourceText.From(stringBuilder.ToString(), Encoding.UTF8));
 	}
-}
-
-
-
-public record GeneratorValue {
-
-	public INamedTypeSymbol Symbol { get; init; }
-
-	public string Namespace { get; init; }
-
-	public bool IsGlobalNameSpace { get; init; }
-
-	public string DeclarationType { get; init; }
-
-	public string ValueType { get; init; }
-
-	public string ErrorTypes { get; init; }
-
-	public string ErrorUnionTypes { get; init; }
-
-	public GeneratorValue(INamedTypeSymbol symbol, string @namespace, bool isGlobalNameSpace, string declarationType, string valueType, string errorTypes, string errorUnionTypes) {
-
-		Symbol = symbol;
-		Namespace = @namespace;
-		IsGlobalNameSpace = isGlobalNameSpace;
-		DeclarationType = declarationType;
-		ValueType = valueType;
-		ErrorTypes = errorTypes;
-		ErrorUnionTypes = errorUnionTypes;
-	}
-
-	public static GeneratorValue FromContext(GeneratorAttributeSyntaxContext context, CancellationToken cancellationToken) {
-
-		string declarationType = (INamedTypeSymbol)context.TargetSymbol switch {
-			{ IsUnion: true } => "union",
-			{ IsRecord: true, IsValueType: true } => "record",
-			{ IsRecord: true, IsValueType: false } => "record struct",
-			{ TypeKind: TypeKind.Class } => "class",
-			{ TypeKind: TypeKind.Struct } => "struct",
-			_ => throw new InvalidOperationException()
-		};
-
-		if (context.TargetNode is not TypeDeclarationSyntax typeDeclaration ||
-		    context.TargetSymbol is not INamedTypeSymbol symbol) {
-			return null;
-		}
-
-		if (!typeDeclaration.Modifiers.Any(SyntaxKind.PartialKeyword)) {
-			return null;
-		}
-
-		// Example 1: Match the exact syntax declaration keyword
-		string? declarationKind = typeDeclaration switch {
-			ClassDeclarationSyntax => "class",
-			StructDeclarationSyntax => "struct",
-			//RecordDeclarationSyntax r when r.ClassOrStructKeyword.IsKind(SyntaxKind.StructKeyword) => "record struct",
-			RecordDeclarationSyntax { ClassOrStructKeyword.RawKind: (int)SyntaxKind.StructKeyword } => "record struct",
-			RecordDeclarationSyntax => "record",
-			UnionDeclarationSyntax => "union",
-			_ => null
-		};
-
-
-		return new(
-			symbol: (INamedTypeSymbol)context.TargetSymbol,
-			@namespace: context.TargetSymbol.ContainingNamespace.ToDisplayString(),
-			isGlobalNameSpace: context.TargetSymbol.ContainingNamespace.IsGlobalNamespace,
-			declarationType: declarationType,
-			valueType: "",
-			errorTypes: "",
-			errorUnionTypes: ""
-		);
-
-		//return new(
-		//	symbol: (INamedTypeSymbol)context.TargetSymbol,
-		//	@namespace: context.TargetSymbol.ContainingNamespace.ToDisplayString(),
-		//	declarationType: context.TargetSymbol.DeclaredAccessibility.ToString().ToLowerInvariant(),
-		//	valueType: context.TargetSymbol.GetMembers().OfType<IPropertySymbol>().FirstOrDefault()?.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) ?? "object",
-		//	errorTypes: string.Join(", ", context.TargetSymbol.GetMembers().OfType<IPropertySymbol>().Select(p => p.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))),
-		//	errorUnionTypes: $"Error<{string.Join(", ", context.TargetSymbol.GetMembers().OfType<IPropertySymbol>().Select(p => p.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)))}>"
-		//);
-
-	}
 
 }
-
-
-
